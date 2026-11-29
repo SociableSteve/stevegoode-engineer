@@ -29,6 +29,7 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - run: npm exec -- wrangler deploy --dry-run
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -56,3 +57,43 @@ jobs:
           node-version: '26'
           package-manager-cache: false
       - run: npm audit --audit-level=high
+  deploy-website:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && vars.DEPLOY_WEBSITE == 'true'
+    needs: [checks, dependency-audit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: website-production
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: website-static
+          path: dist
+      - name: Check current main before deployment
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f dist/index.html
+          main_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$main_sha" == "$GITHUB_SHA" ]]; then
+            echo 'active=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'active=false' >> "$GITHUB_OUTPUT"
+            echo 'Skipping a superseded main build.'
+          fi
+      - name: Deploy verified website
+        if: steps.current.outputs.active == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm exec -- wrangler deploy --message "$GITHUB_SHA"
