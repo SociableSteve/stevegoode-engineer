@@ -1,0 +1,52 @@
+---
+import { Theme, Container, Eyebrow } from '@stevegoode/design-system';
+import '@stevegoode/design-system/styles.css';
+import config from '../../site.json';
+import { getSite } from '../site';
+
+const site = getSite(config.domain);
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={site.description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={`${site.url}/`} />
+    <title>{site.name} — Coming soon</title>
+  </head>
+  <body>
+    <Theme domain={site.domain} appearance="system" fullHeight>
+      <Container>
+        <header class="identity">Steve Goode</header>
+        <main class="placeholder">
+          <Eyebrow>{site.subject}</Eyebrow>
+          <h1>Coming soon.</h1>
+          <p>{site.description}</p>
+        </main>
+      </Container>
+    </Theme>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+  }
+  .identity {
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--rule);
+    font-weight: 650;
+  }
+  .placeholder {
+    padding-block: clamp(4rem, 15vh, 10rem);
+  }
+  .placeholder p:not(.sg-eyebrow) {
+    margin-top: var(--space-4);
+    max-width: var(--measure);
+    color: var(--muted);
+    font-size: 1.125rem;
+  }
+</style>
