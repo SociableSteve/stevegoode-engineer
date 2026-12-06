@@ -1,0 +1,145 @@
+---
+import { Theme, Container, Masthead } from '@stevegoode/design-system';
+import '@stevegoode/design-system/styles.css';
+import config from '../../site.json';
+import { getSite } from '../site';
+
+interface Props {
+  title: string;
+  path: string;
+  description?: string;
+}
+
+const site = getSite(config.domain);
+const { title, path, description = site.description } = Astro.props;
+const links = [
+  { label: 'Home', href: '/', current: path === '/' },
+  { label: 'Topics', href: '/#topics' },
+  { label: 'Contributions', href: '/#contributions' },
+  { label: 'About', href: '/#about' },
+];
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={site.url + path} />
+    <title>{title} | {site.name}</title>
+  </head>
+  <body>
+    <Theme domain={site.domain} appearance="system" fullHeight>
+      <a class="sg-skip" href="#main">
+        Skip to content
+      </a>
+      <Masthead domain={site.domain} links={links} homeHref="/">
+        <label slot="appearanceControl" class="sg-appearance" hidden>
+          Appearance
+          <select id="site-appearance">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </Masthead>
+      <Container>
+        <main id="main" tabindex="-1">
+          {path !== '/' && (
+            <a class="page-return" href="/">
+              ← {site.subject}
+            </a>
+          )}
+          <slot />
+        </main>
+        <footer class="footer">
+          <p>Steve Goode · Independent personal project</p>
+          <a href="/">Return to home</a>
+        </footer>
+      </Container>
+    </Theme>
+    <script is:inline>
+      (() => {
+        const select = document.getElementById('site-appearance');
+        const theme = select?.closest('.sg-theme');
+        if (!select || !theme) return;
+        const key = 'sg-appearance';
+        const apply = (value) => {
+          if (!['system', 'light', 'dark'].includes(value)) return;
+          select.value = value;
+          theme.dataset.appearance = value;
+        };
+        try {
+          apply(localStorage.getItem(key));
+        } catch {
+          /* System preference remains the default. */
+        }
+        select.addEventListener('change', () => {
+          apply(select.value);
+          try {
+            localStorage.setItem(key, select.value);
+          } catch {
+            /* Appearance still works for the current page. */
+          }
+        });
+        select.closest('label').hidden = false;
+      })();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    margin: 0;
+  }
+  .intro {
+    margin-block: var(--space-4);
+    max-width: var(--measure);
+    color: var(--muted);
+    font-size: 1.125rem;
+  }
+  .page-return {
+    display: inline-block;
+    margin-top: var(--space-6);
+    font-size: 0.875rem;
+  }
+  .sg-appearance[hidden] {
+    display: none;
+  }
+  .worksheet {
+    max-width: var(--measure);
+    font-size: 1.0625rem;
+    line-height: 1.72;
+  }
+  .worksheet h3 {
+    margin-block: var(--space-5) var(--space-2);
+  }
+  .worksheet p + p,
+  .worksheet ul {
+    margin-top: var(--space-3);
+  }
+  .worksheet li + li {
+    margin-top: var(--space-2);
+  }
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    border-top: 1px solid var(--rule);
+    padding-block: var(--space-5);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  @media print {
+    .footer,
+    .sg-skip {
+      display: none;
+    }
+    .worksheet h3 {
+      break-after: avoid;
+    }
+  }
+</style>
