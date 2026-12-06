@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@astrojs/react": "7.1.9",
-    "@stevegoode/design-system": "https://github.com/SociableSteve/stevegoode-design-system/releases/download/v0.6.0/stevegoode-design-system-0.6.0.tgz",
+    "@stevegoode/design-system": "https://github.com/SociableSteve/stevegoode-design-system/releases/download/v0.7.0/stevegoode-design-system-0.7.0.tgz",
     "astro": "7.4.13",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
@@ -39,6 +39,6 @@
     "prettier-plugin-astro": "1.1.2",
     "typescript": "~5.9.0",
     "typescript-eslint": "^8.74.0",
-    "wrangler": "4.169.1"
+    "wrangler": "4.171.0"
   }
 }

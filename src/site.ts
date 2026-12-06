@@ -10,7 +10,7 @@ const sites = {
     domain: 'engineer',
     name: 'Steve Goode / Engineering',
     url: 'https://stevegoode.engineer',
-    subject: 'Engineering practice',
+    subject: 'Engineering leadership',
     description:
       'Practical guidance on software engineering and engineering leadership.',
   },

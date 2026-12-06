@@ -1,0 +1,79 @@
+---
+import {
+  ActionLink,
+  Eyebrow,
+  EvidenceMargin,
+  Section,
+} from '@stevegoode/design-system';
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Improving engineering delivery as a system"
+  path="/guidance/improving-delivery/"
+  description="Identify a constraint in the delivery lifecycle, agree an improvement and inspect its effect."
+>
+  <div class="sg-article-heading">
+    <Eyebrow>Guidance · Proposed approach</Eyebrow>
+    <h1>Improving engineering delivery as a system</h1>
+    <p class="intro">
+      Identify a constraint in the delivery lifecycle, agree an improvement and
+      inspect its effect.
+    </p>
+  </div>
+  <Section>
+    <div class="sg-split">
+      <article class="worksheet">
+        <h2>Agree the outcome and boundaries</h2>
+        <p>
+          Select a real delivery problem with the team. Describe the desired
+          outcome, the people affected and the quality or reliability
+          constraints that must remain intact.
+        </p>
+        <h2>Follow an actual work item</h2>
+        <p>
+          Trace a recently completed item from the agreed start to finish.
+          Distinguish active work from waiting; note handovers, dependencies,
+          review, and interruptions without assuming their cause.
+        </p>
+        <h2>Choose a change deliberately</h2>
+        <p>
+          Look for a recurring constraint across more than one example. Agree a
+          proportionate action, its owner, the expected effect and an
+          observation window. Do not assume all waiting is avoidable.
+        </p>
+        <h2>Close the feedback loop</h2>
+        <p>
+          Inspect whether the change helped the intended outcome and whether
+          work moved elsewhere or quality changed. Keep, adjust or stop the
+          intervention based on that evidence.
+        </p>
+        <div class="sg-actions">
+          <ActionLink variant="primary" href="/tools/delivery-flow/">
+            Explore your own evidence
+          </ActionLink>
+        </div>
+        <p>
+          <ActionLink href="/resources/project-health/">
+            Use the supporting worksheet
+          </ActionLink>
+        </p>
+      </article>
+      <EvidenceMargin
+        kind="Proposed method"
+        context="A practical starting approach, intended to be adapted to the team's circumstances."
+        limitations="Not a report of independent research or a validated method. Test assumptions against your own context."
+      />
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  article h2:not(:first-child) {
+    margin-top: var(--space-6);
+  }
+  article h2 + p {
+    margin-top: var(--space-3);
+    line-height: 1.75;
+  }
+</style>

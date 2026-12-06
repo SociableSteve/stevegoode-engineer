@@ -1,0 +1,71 @@
+---
+import {
+  ActionLink,
+  Eyebrow,
+  EvidenceMargin,
+  Section,
+} from '@stevegoode/design-system';
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Engineering velocity is not engineering effectiveness"
+  path="/thinking/velocity-is-not-effectiveness/"
+  description="Why measures of activity need to be interpreted alongside outcomes, quality and the health of the system."
+>
+  <div class="sg-article-heading">
+    <Eyebrow>Perspective · Editorial draft</Eyebrow>
+    <h1>Engineering velocity is not engineering effectiveness</h1>
+    <p class="intro">
+      Why measures of activity need to be interpreted alongside outcomes,
+      quality and the health of the system.
+    </p>
+  </div>
+  <Section>
+    <div class="sg-split">
+      <article class="worksheet">
+        <h2>Activity is not value</h2>
+        <p>
+          Delivery indicators can help a team inspect its own practice. But
+          tickets completed, pull requests opened or a team's velocity are
+          descriptions of activity, not direct measures of value. A team can
+          increase output while the user outcome remains unchanged.
+        </p>
+        <h2>Improve the relationships between activities</h2>
+        <p>
+          Engineering delivery involves decisions, dependencies, feedback,
+          quality and operations. Improving a local activity may shift the
+          problem rather than remove it. Observe both the flow of work and the
+          quality of what reaches users.
+        </p>
+        <h2>Leadership means shaping the system</h2>
+        <p>
+          The role of leadership is to create conditions for good decisions and
+          effective feedback: clear outcomes, decision rights, capability and
+          reliable mechanisms for learning. Change one meaningful constraint and
+          examine its effect rather than treating a metric as a target.
+        </p>
+        <div class="sg-actions">
+          <ActionLink variant="primary" href="/guidance/improving-delivery/">
+            Apply this thinking
+          </ActionLink>
+        </div>
+      </article>
+      <EvidenceMargin
+        kind="Opinion"
+        context="Working editorial interpretation of the systemic perspective; awaiting Steve's review."
+        limitations="Not a report of independent research or a validated method. Test assumptions against your own context."
+      />
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  article h2:not(:first-child) {
+    margin-top: var(--space-6);
+  }
+  article h2 + p {
+    margin-top: var(--space-3);
+    line-height: 1.75;
+  }
+</style>

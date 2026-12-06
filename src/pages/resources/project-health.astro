@@ -1,0 +1,135 @@
+---
+import {
+  ActionLink,
+  DecisionLens,
+  Eyebrow,
+  EvidenceMargin,
+  Section,
+} from '@stevegoode/design-system';
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Engineering project health checklist"
+  path="/resources/project-health/"
+  description="Review your engineering project's practices, capture evidence and choose one owned improvement."
+>
+  <div class="sg-article-heading sg-split">
+    <div>
+      <Eyebrow>Checklist · Proposed method</Eyebrow>
+      <h1>Engineering project health checklist</h1>
+      <p class="intro">
+        Use this checklist in a team conversation to identify a meaningful
+        improvement. Copy the questions into your own document or print this
+        page.
+      </p>
+    </div>
+    <DecisionLens
+      decision="Where should our team spend its next improvement effort?"
+      prerequisites="A shared view of the product, lifecycle stage and applicable obligations."
+      outcome="One prioritised action with evidence, an owner and a review date."
+    />
+  </div>
+  <Section>
+    <div class="sg-split">
+      <div class="worksheet">
+        <h2>Review the evidence</h2>
+        <p>
+          For each question, record: evidenced, needs attention, unknown or not
+          applicable (with a reason). Link to an artefact or example rather than
+          relying on a yes/no answer.
+        </p>
+        <h3>1. Purpose and delivery</h3>
+        <ul>
+          <li>Can the team explain the intended user and business outcomes?</li>
+          <li>
+            Are priorities, acceptance criteria and responsibilities clear?
+          </li>
+          <li>
+            Can the team identify delays, dependencies and blockers using recent
+            examples?
+          </li>
+        </ul>
+        <h3>2. Technical quality</h3>
+        <ul>
+          <li>
+            Are important engineering decisions documented with their
+            trade-offs?
+          </li>
+          <li>
+            Are changes reviewed and key behaviour verified by proportionate
+            tests?
+          </li>
+          <li>
+            Are reliability, accessibility, security and maintainability
+            considered where applicable?
+          </li>
+        </ul>
+        <h3>3. Delivery and operation</h3>
+        <ul>
+          <li>
+            Is there a repeatable, reviewed way to build, verify and release
+            changes?
+          </li>
+          <li>
+            Can the team detect and respond to failures, and recover when
+            required?
+          </li>
+          <li>
+            Are ownership, operational responsibilities and dependency
+            maintenance explicit?
+          </li>
+        </ul>
+        <h3>4. Team capability and improvement</h3>
+        <ul>
+          <li>
+            Can people work safely with the information, tooling and skills they
+            need?
+          </li>
+          <li>
+            Is important knowledge shared rather than concentrated in one
+            individual?
+          </li>
+          <li>
+            Does the team review feedback, incidents and delivery outcomes and
+            act on what it learns?
+          </li>
+        </ul>
+      </div>
+      <EvidenceMargin
+        kind="Proposed method"
+        context="A discussion checklist for an engineering team reviewing its own project."
+        limitations="Not an audit, compliance certification or numerical maturity model. A prototype, internal utility and operated product need proportionate controls."
+      />
+    </div>
+  </Section>
+  <Section>
+    <div class="worksheet">
+      <h2>Choose one improvement</h2>
+      <ol>
+        <li>
+          Identify the gaps with the greatest plausible impact or risk. Treat
+          unknowns as investigation questions.
+        </li>
+        <li>
+          Select one gap to address. State the evidence, desired outcome and
+          proposed action.
+        </li>
+        <li>Agree an owner, review date and observable measure of progress.</li>
+        <li>
+          Revisit the evidence. Continue, adjust or stop the improvement based
+          on what you learn.
+        </li>
+      </ol>
+      <p>
+        Keep mandatory legal, safety and contractual obligations separate; do
+        not defer them simply because another improvement appears easier.
+      </p>
+      <div class="sg-actions">
+        <ActionLink href="/guidance/improving-delivery/">
+          Return to the guidance
+        </ActionLink>
+      </div>
+    </div>
+  </Section>
+</Layout>

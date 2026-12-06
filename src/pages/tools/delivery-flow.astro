@@ -1,0 +1,165 @@
+---
+import {
+  ActionLink,
+  Button,
+  Eyebrow,
+  EvidenceMargin,
+  Section,
+  TextField,
+} from '@stevegoode/design-system';
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Delivery flow explorer"
+  path="/tools/delivery-flow/"
+  description="Compare active and waiting time on a completed work item to investigate where flow might be constrained."
+>
+  <div class="sg-article-heading">
+    <Eyebrow>Interactive tool · Prototype</Eyebrow>
+    <h1>Delivery flow explorer</h1>
+    <p class="intro">
+      Compare active and waiting time on a completed work item to investigate
+      where flow might be constrained.
+    </p>
+  </div>
+  <Section>
+    <div class="sg-split">
+      <div class="worksheet">
+        <h2>Explore a completed item</h2>
+        <p>
+          Enter non-overlapping elapsed time intervals for a single completed
+          work item. Include the same start and end boundaries for any
+          comparison. All values are in minutes; nothing is stored or
+          transmitted.
+        </p>
+        <form id="comparison">
+          <TextField
+            id="active-work"
+            label="Active engineering work (minutes)"
+            type="number"
+            min="0"
+            max="1000000"
+            step="any"
+            required
+          />
+          <TextField
+            id="active-review"
+            label="Active review and verification (minutes)"
+            type="number"
+            min="0"
+            max="1000000"
+            step="any"
+            required
+          />
+          <TextField
+            id="wait-review"
+            label="Waiting for review (minutes)"
+            type="number"
+            min="0"
+            max="1000000"
+            step="any"
+            required
+          />
+          <TextField
+            id="wait-other"
+            label="Other waiting time (minutes)"
+            type="number"
+            min="0"
+            max="1000000"
+            step="any"
+            required
+          />
+          <div class="sg-actions">
+            <Button type="submit">Calculate</Button>
+            <Button type="reset" variant="secondary">
+              Clear
+            </Button>
+          </div>
+        </form>
+        <noscript>
+          <p>
+            JavaScript is required to calculate the result. You can still use
+            the formula below manually.
+          </p>
+        </noscript>
+        <div class="result" role="status" id="result">
+          Enter your observations and calculate a comparison.
+        </div>
+        <h2>Interpret the result</h2>
+        <p>
+          Total elapsed time = active work + active review + both waiting
+          intervals. Waiting share = waiting time ÷ total elapsed time. This is
+          a description of one item, not a performance target; some waiting is
+          necessary.
+        </p>
+        <div class="sg-actions">
+          <ActionLink href="/guidance/improving-delivery/">
+            Return to the guidance
+          </ActionLink>
+        </div>
+      </div>
+      <EvidenceMargin
+        kind="Proposed method"
+        context="A transparent arithmetic tool for exploring your own observations."
+        limitations="One item cannot establish a recurring constraint. Check multiple examples, quality and user outcomes before selecting an improvement."
+      />
+    </div>
+  </Section>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#comparison');
+  const result = document.querySelector<HTMLElement>('#result');
+  const format = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
+  if (form && result) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const values = Array.from(
+        form.querySelectorAll<HTMLInputElement>('input'),
+      ).map((field) => field.valueAsNumber);
+      const [a, b, c, d] = values;
+      if (
+        values.length !== 4 ||
+        values.some(
+          (value) => !Number.isFinite(value) || value < 0 || value > 1000000,
+        )
+      )
+        return;
+      const active = a + b;
+      const waiting = c + d;
+      const total = active + waiting;
+      result.textContent =
+        total === 0
+          ? 'Enter at least one non-zero time to compare flow.'
+          : `Total: ${format.format(total)} min. Active: ${format.format(active)} min. Waiting: ${format.format(waiting)} min (${format.format((100 * waiting) / total)}%).`;
+    });
+    form.addEventListener('reset', () => {
+      result.textContent =
+        'Enter your observations and calculate a comparison.';
+    });
+    form.addEventListener('input', () => {
+      result.textContent =
+        'Inputs changed. Calculate again to update the comparison.';
+    });
+  }
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: var(--space-4);
+    margin-block: var(--space-5);
+  }
+  .result {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: var(--space-4);
+    margin-block: var(--space-5);
+    font-weight: 650;
+  }
+  h2 + p {
+    margin-top: var(--space-3);
+  }
+</style>
