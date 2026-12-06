@@ -1,83 +1,56 @@
 ---
-import { KnowledgeHome } from '@stevegoode/design-system';
-import Layout from '../layouts/Layout.astro';
+import { Theme, Container, Eyebrow } from '@stevegoode/design-system';
+import '@stevegoode/design-system/styles.css';
+import config from '../../site.json';
+import { getSite } from '../site';
 
-const featured = {
-  category: 'Perspective · Editorial draft',
-  title: 'Engineering velocity is not engineering effectiveness',
-  summary:
-    'More activity does not necessarily mean better outcomes. Look at how people, decisions, dependencies and delivery practices interact to improve the whole system.',
-  href: '/thinking/velocity-is-not-effectiveness/',
-};
-const topics = [
-  {
-    title: 'Delivery effectiveness',
-    summary: 'Understand constraints and how work flows.',
-    href: '/guidance/improving-delivery/',
-  },
-  {
-    title: 'Engineering practices',
-    summary: 'Develop proportionate practices that support quality.',
-    href: '/resources/project-health/',
-  },
-  {
-    title: 'Technical leadership',
-    summary: 'Strengthen decision-making and accountability.',
-  },
-  {
-    title: 'Developing engineering capability',
-    summary: 'Create conditions for teams to grow.',
-  },
-];
-const contributions = [
-  {
-    category: 'Guide · Proposed approach',
-    title: 'Improving engineering delivery as a system',
-    summary: 'Identify a constraint, agree a change and inspect its effect.',
-    href: '/guidance/improving-delivery/',
-  },
-  {
-    category: 'Tool · Prototype',
-    title: 'Delivery flow explorer',
-    summary: 'Explore active and waiting time for a completed work item.',
-    href: '/tools/delivery-flow/',
-  },
-  {
-    category: 'Resource · Draft',
-    title: 'Engineering project health checklist',
-    summary: 'Review project practices through a focused team conversation.',
-    href: '/resources/project-health/',
-  },
-];
+const site = getSite(config.domain);
+const description =
+  site.domain === 'ai'
+    ? 'Practical approaches to using AI effectively in engineering.'
+    : 'Practical guidance on software engineering and engineering leadership.';
 ---
 
-<Layout
-  title="Engineering leadership"
-  path="/"
-  description="Perspectives and practical methods for leaders and practitioners improving delivery, developing teams and making better technical decisions."
->
-  <KnowledgeHome
-    eyebrow="Engineering leadership · Perspectives and practice"
-    title="Building effective engineering organisations."
-    introduction="Perspectives and practical methods for leaders and practitioners improving delivery, developing teams and making better technical decisions."
-    author="I’m an engineering leader working across technical leadership, software delivery and developing engineering capability."
-    featured={featured}
-    topics={topics}
-    contributions={contributions}
-  >
-    <div class="sg-stack">
-      <p>
-        This is my independent space for exploring how engineering organisations
-        work and how better decisions and feedback can improve outcomes.
-      </p>
-      <p>
-        <a href="https://stevegoode.ai/">
-          Explore my thinking on AI effectiveness →
-        </a>
-      </p>
-      <p class="sg-meta">
-        Preview edition. Content and tools are drafts for review.
-      </p>
-    </div>
-  </KnowledgeHome>
-</Layout>
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={`${site.url}/`} />
+    <title>{site.name} — Coming soon</title>
+  </head>
+  <body>
+    <Theme domain={site.domain} appearance="system" fullHeight>
+      <Container>
+        <header class="identity">Steve Goode</header>
+        <main class="placeholder">
+          <Eyebrow>{site.subject}</Eyebrow>
+          <h1>Coming soon.</h1>
+          <p>{description}</p>
+        </main>
+      </Container>
+    </Theme>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+  }
+  .identity {
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--rule);
+    font-weight: 650;
+  }
+  .placeholder {
+    padding-block: clamp(4rem, 15vh, 10rem);
+  }
+  .placeholder p:not(.sg-eyebrow) {
+    margin-top: var(--space-4);
+    max-width: var(--measure);
+    color: var(--muted);
+    font-size: 1.125rem;
+  }
+</style>

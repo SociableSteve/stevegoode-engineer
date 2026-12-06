@@ -1,0 +1,83 @@
+---
+import { KnowledgeHome } from '@stevegoode/design-system';
+import Layout from '../layouts/Layout.astro';
+
+const featured = {
+  category: 'Perspective · Editorial draft',
+  title: 'Engineering velocity is not engineering effectiveness',
+  summary:
+    'More activity does not necessarily mean better outcomes. Look at how people, decisions, dependencies and delivery practices interact to improve the whole system.',
+  href: '/thinking/velocity-is-not-effectiveness/',
+};
+const topics = [
+  {
+    title: 'Delivery effectiveness',
+    summary: 'Understand constraints and how work flows.',
+    href: '/guidance/improving-delivery/',
+  },
+  {
+    title: 'Engineering practices',
+    summary: 'Develop proportionate practices that support quality.',
+    href: '/resources/project-health/',
+  },
+  {
+    title: 'Technical leadership',
+    summary: 'Strengthen decision-making and accountability.',
+  },
+  {
+    title: 'Developing engineering capability',
+    summary: 'Create conditions for teams to grow.',
+  },
+];
+const contributions = [
+  {
+    category: 'Guide · Proposed approach',
+    title: 'Improving engineering delivery as a system',
+    summary: 'Identify a constraint, agree a change and inspect its effect.',
+    href: '/guidance/improving-delivery/',
+  },
+  {
+    category: 'Tool · Prototype',
+    title: 'Delivery flow explorer',
+    summary: 'Explore active and waiting time for a completed work item.',
+    href: '/tools/delivery-flow/',
+  },
+  {
+    category: 'Resource · Draft',
+    title: 'Engineering project health checklist',
+    summary: 'Review project practices through a focused team conversation.',
+    href: '/resources/project-health/',
+  },
+];
+---
+
+<Layout
+  title="Engineering leadership"
+  path="/"
+  description="Perspectives and practical methods for leaders and practitioners improving delivery, developing teams and making better technical decisions."
+>
+  <KnowledgeHome
+    eyebrow="Engineering leadership · Perspectives and practice"
+    title="Building effective engineering organisations."
+    introduction="Perspectives and practical methods for leaders and practitioners improving delivery, developing teams and making better technical decisions."
+    author="I’m an engineering leader working across technical leadership, software delivery and developing engineering capability."
+    featured={featured}
+    topics={topics}
+    contributions={contributions}
+  >
+    <div class="sg-stack">
+      <p>
+        This is my independent space for exploring how engineering organisations
+        work and how better decisions and feedback can improve outcomes.
+      </p>
+      <p>
+        <a href="https://stevegoode.ai/">
+          Explore my thinking on AI effectiveness →
+        </a>
+      </p>
+      <p class="sg-meta">
+        Preview edition. Content and tools are drafts for review.
+      </p>
+    </div>
+  </KnowledgeHome>
+</Layout>
