@@ -1,6 +1,6 @@
 # Steve Goode / engineer
 
-Public website engineering repository. The local prototype leads with systemic thinking about engineering leadership and delivery, followed by connected guidance, a local-only delivery flow explorer and an optional project health checklist. Editorial review is required before release; no backend or account is needed.
+Public website engineering repository. The site displays a coming-soon placeholder using the shared Modern Neutral theme. Draft pages are retained under `src/draft-pages`, outside published routes; their prior browser tests are in `e2e/draft-journeys.txt`. Content and publication remain subject to Steve's review.
 
 Use Node 26 (26.3.0 or newer within major 26). Run `npm ci`, `npm run dev`, and the checks documented in `AGENTS.md`.
 
